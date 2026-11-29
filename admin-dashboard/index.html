@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Admin dashboard for customer support escalations" />
+    <title>Support Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Support Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5h-5L7 19v-4.05a2.5 2.5 0 0 1-2-2.45v-6Z" /></svg>
+          </span>
+          <span>Support Desk</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a class="nav-item active" href="#tickets">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7Z" /><path d="M9 9h6M9 13h4" /></svg>
+            Escalations
+            <span id="navOpenCount" class="nav-count" aria-label="open escalations">0</span>
+          </a>
+          <a class="nav-item" href="#conversations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5h-5L7 19v-4.05a2.5 2.5 0 0 1-2-2.45v-6Z" /></svg>
+            Conversations
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span><strong>AI agent</strong><small>System online</small></span>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <div class="title-row">
+              <h1>Escalations</h1>
+              <span class="live-pill"><i></i> Live queue</span>
+            </div>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" aria-label="Refresh tickets" title="Refresh tickets">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 5v6h-6" /></svg>
+          </button>
+        </header>
+
+        <section class="content" id="tickets">
+          <div class="stats" aria-label="Ticket overview">
+            <article class="stat-card stat-primary">
+              <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 1.5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" /></svg></div>
+              <div><span>Needs attention</span><strong id="openCount">—</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon success"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7" /><circle cx="12" cy="12" r="9" /></svg></div>
+              <div><span>Resolved</span><strong id="resolvedCount">—</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon neutral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18h8M9 22h6M8.5 14.5A6 6 0 1 1 16 14c-.8.6-1.2 1.2-1.3 2H9.3c-.1-.6-.3-1.1-.8-1.5Z" /></svg></div>
+              <div><span>Total escalations</span><strong id="totalCount">—</strong></div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Customer requests</h2>
+                <p>Review escalated conversations and return them to the AI agent.</p>
+              </div>
+              <div class="filters" role="group" aria-label="Filter tickets">
+                <button class="filter active" type="button" data-filter="open">Open</button>
+                <button class="filter" type="button" data-filter="resolved">Resolved</button>
+                <button class="filter" type="button" data-filter="all">All</button>
+              </div>
+            </div>
+
+            <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+            <div id="ticketList" class="ticket-list" aria-live="polite"></div>
+
+            <div id="loadingState" class="state">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Loading escalations…</p>
+            </div>
+            <div id="emptyState" class="state" hidden>
+              <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7" /><circle cx="12" cy="12" r="9" /></svg></div>
+              <h3>All caught up</h3>
+              <p>There are no escalations in this view.</p>
+            </div>
+            <div id="errorState" class="state" hidden>
+              <div class="empty-icon error"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01" /><circle cx="12" cy="12" r="9" /></svg></div>
+              <h3>Couldn’t load tickets</h3>
+              <p id="errorMessage">Check that the API is running and try again.</p>
+              <button id="retryButton" class="button secondary" type="button">Try again</button>
+            </div>
+          </div>
+
+          <section class="conversations-section" id="conversations">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Conversation history</p>
+                <h2>Customer conversations</h2>
+                <p>Review customer enquiries and the responses sent by the AI agent.</p>
+              </div>
+              <button id="refreshConversationsButton" class="button secondary" type="button">Refresh conversations</button>
+            </div>
+
+            <div class="conversation-shell">
+              <aside id="conversationList" class="conversation-list" aria-label="Conversations"></aside>
+              <div id="conversationThread" class="conversation-thread" aria-live="polite">
+                <div id="conversationLoading" class="thread-state">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading conversations…</p>
+                </div>
+                <div id="conversationEmpty" class="thread-state" hidden>
+                  <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5h-5L7 19v-4.05a2.5 2.5 0 0 1-2-2.45v-6Z" /></svg></div>
+                  <h3>No conversations yet</h3>
+                  <p>Customer enquiries will appear here.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="resolveDialog" class="dialog">
+      <form method="dialog">
+        <button class="dialog-close" value="cancel" aria-label="Close dialog">×</button>
+        <div class="dialog-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3 7-7" /><circle cx="12" cy="12" r="9" /></svg></div>
+        <h2>Resolve this escalation?</h2>
+        <p>This will mark open tickets for conversation <strong id="dialogConversationId"></strong> as resolved and let the AI respond again.</p>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel">Cancel</button>
+          <button id="confirmResolveButton" class="button primary" value="default">Resolve &amp; resume AI</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js?v=7" defer></script>
+  </body>
+</html>

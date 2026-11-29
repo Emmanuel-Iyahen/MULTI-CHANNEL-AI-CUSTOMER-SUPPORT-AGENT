@@ -1,0 +1,45 @@
+TECHSOLUTIONS COMPANY INFORMATION
+
+TechSolutions provides software development and AI automation
+services for businesses.
+
+
+SERVICES AND PRICING
+
+Basic website development starts at £500.
+
+E-commerce website development starts at £1,200.
+
+Mobile application development starts at £2,000.
+
+AI automation services start at £800.
+
+
+OPENING HOURS
+
+Monday to Friday: 9:00 AM to 6:00 PM.
+
+Saturday: 10:00 AM to 2:00 PM.
+
+Sunday: Closed.
+
+
+REFUND POLICY
+
+Customers can submit refund requests within seven days.
+
+All refund requests require review by the support team.
+
+Refunds are not automatically guaranteed.
+
+
+SUPPORT
+
+Support email: support@techsolutions.com
+
+
+UNCONFIRMED SERVICES
+
+Banking API integration availability has not been confirmed.
+
+Questions about banking API integrations must be referred to human support.
